@@ -1,3 +1,5 @@
+const API_BASE_URL = import.meta.env.VITE_API_URL ? `https://${import.meta.env.VITE_API_URL}` : '';
+
 // Helper — must be defined FIRST before any function that uses it
 const getHeaders = () => {
   const token = localStorage.getItem('token');
@@ -8,7 +10,7 @@ const getHeaders = () => {
 };
 
 export const registerUser = async (name, email, password) => {
-  const response = await fetch('/auth/register', {
+  const response = await fetch(`${API_BASE_URL}/auth/register`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ name, email, password })
@@ -19,7 +21,7 @@ export const registerUser = async (name, email, password) => {
 };
 
 export const loginUser = async (email, password) => {
-  const response = await fetch('/auth/login', {
+  const response = await fetch(`${API_BASE_URL}/auth/login`, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({ email, password })
@@ -30,21 +32,21 @@ export const loginUser = async (email, password) => {
 };
 
 export const getProducts = async () => {
-  const response = await fetch('/api/products?limit=100');
+  const response = await fetch(`${API_BASE_URL}/api/products?limit=100`);
   const data = await response.json();
   if (!response.ok) throw new Error(data.message || 'Failed to fetch products');
   return data;
 };
 
 export const getProductById = async (id) => {
-  const response = await fetch(`/api/products/${id}`);
+  const response = await fetch(`${API_BASE_URL}/api/products/${id}`);
   const data = await response.json();
   if (!response.ok) throw new Error(data.message || 'Failed to fetch product');
   return data;
 };
 
 export const addProduct = async (productData) => {
-  const response = await fetch('/api/products', {
+  const response = await fetch(`${API_BASE_URL}/api/products`, {
     method: 'POST',
     headers: getHeaders(),
     body: JSON.stringify(productData)
@@ -55,7 +57,7 @@ export const addProduct = async (productData) => {
 };
 
 export const updateProduct = async (id, productData) => {
-  const response = await fetch(`/api/products/${id}`, {
+  const response = await fetch(`${API_BASE_URL}/api/products/${id}`, {
     method: 'PUT',
     headers: getHeaders(),
     body: JSON.stringify(productData)
@@ -66,7 +68,7 @@ export const updateProduct = async (id, productData) => {
 };
 
 export const deleteProduct = async (id) => {
-  const response = await fetch(`/api/products/${id}`, {
+  const response = await fetch(`${API_BASE_URL}/api/products/${id}`, {
     method: 'DELETE',
     headers: getHeaders()
   });
@@ -76,14 +78,14 @@ export const deleteProduct = async (id) => {
 };
 
 export const getUsers = async () => {
-  const response = await fetch('/api/users', { headers: getHeaders() });
+  const response = await fetch(`${API_BASE_URL}/api/users`, { headers: getHeaders() });
   const data = await response.json();
   if (!response.ok) throw new Error(data.message || 'Failed to fetch users');
   return data;
 };
 
 export const updateUserById = async (id, userData) => {
-  const response = await fetch(`/api/users/${id}`, {
+  const response = await fetch(`${API_BASE_URL}/api/users/${id}`, {
     method: 'PUT',
     headers: getHeaders(),
     body: JSON.stringify(userData)
@@ -94,7 +96,7 @@ export const updateUserById = async (id, userData) => {
 };
 
 export const deleteUserById = async (id) => {
-  const response = await fetch(`/api/users/${id}`, {
+  const response = await fetch(`${API_BASE_URL}/api/users/${id}`, {
     method: 'DELETE',
     headers: getHeaders()
   });
